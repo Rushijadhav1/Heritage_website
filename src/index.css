@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Prata&display=swap');
+
+:root {
+  --primaryColor: #ad8b3a;
+  --charcoalGrey: #384248;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.logo-text {
+  background-image: url("https://i.pinimg.com/736x/6f/6e/df/6f6edf1e9ee5b47570d4b03eb71d81f1.jpg");
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.btn-hero {
+  @apply inline-block px-10 py-4 border-[3px] border-primary text-primary bg-transparent text-sm tracking-[3px] uppercase font-semibold relative overflow-hidden cursor-pointer transition-all duration-300;
+}
+.btn-hero::before {
+  content: '';
+  @apply absolute top-0 left-0 w-0 h-full bg-primary transition-all duration-300 -z-10;
+}
+.btn-hero:hover { @apply text-white shadow-lg; }
+.btn-hero:hover::before { @apply w-full; }
+
+.nav-underline::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+}
+.nav-underline:hover::after { @apply w-full; }
+
+@keyframes heroScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hero-slide-track {
+  animation: heroScroll 20s linear infinite;
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+} 

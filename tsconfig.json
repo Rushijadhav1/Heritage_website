@@ -1,0 +1,80 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // ✅ Changed from es5 to ES2020
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    
+    "moduleResolution": "bundler", // ✅ Changed from node to bundler
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src"
+  ]
+}
+
+
+// ## Quick Setup Guide
+
+// ### 1️⃣ PostgreSQL (pgAdmin)
+
+// Open pgAdmin → right-click **Databases** → **Create** → **Database**
+// Name it: `heritageDB` → Save
+
+// ---
+
+// ### 2️⃣ Update Password (VS Code)
+
+// Open `backend/src/main/resources/application.properties` and change this one line:
+
+// ```properties
+// spring.datasource.password=yourpassword   ← put your pgAdmin password here
+// ```
+
+// ---
+
+// ### 3️⃣ Run Backend (IntelliJ)
+
+// 1. Open IntelliJ → **File → Open** → select the `backend` folder
+// 2. Wait for Maven to download dependencies (bottom progress bar)
+// 3. Open `HeritageApplication.java`
+// 4. Click the **▶ green Run button** (top right)
+
+// You should see in the console:
+// ```
+// ✅ MongoDB Connected successfully   ← ignore name, it means PostgreSQL connected
+// 🚀 Server running on http://localhost:5000
+// ```
+
+// ---
+
+// ### 4️⃣ Run Frontend (VS Code)
+
+// Open VS Code → open the `frontend` folder → open terminal:
+
+// ```bash
+// npm install
+// npm start
+// ```
+
+// Browser opens at **http://localhost:3000** automatically ✅
+
+// ---
+
+// ### ✅ Test It's Working
+
+// Go to **Contact page** → fill the form → submit.
+// Then in pgAdmin → expand `heritageDB` → **Tables → contacts** → right-click → **View/Edit Data → All Rows** — your message will be there!
